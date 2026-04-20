@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Green Exim Traders"
+version = "1.0.0"
+id = "artifacts/green-exim-traders"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23722
+
+[services.development]
+run = "pnpm --filter @workspace/green-exim-traders run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/green-exim-traders", "run", "build" ]
+publicDir = "artifacts/green-exim-traders/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23722"
+BASE_PATH = "/"
